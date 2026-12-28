@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DISPOALM, stock del almacén y establecimientos, DIRESA Callao</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+<!-- SheetJS con estilos: lee los Excel de Drive y genera las descargas con encabezados de color -->
+<script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 20h14"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V4h10v5M7 17H4v-7h16v7h-3M7 14h10v6H7z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.5-3.5L3 10m0-6v6h6M4 13a8 8 0 0 0 14.5 3.5L21 14m0 6v-6h-6"/></symbol>
+  </defs>
+</svg>
+
+<div class="app">
+  <aside class="side">
+    <div class="brand"><b>DISPOALM</b><span>Stock del almacén y los establecimientos. DIRESA Callao, DEMID</span></div>
+    <h2 class="side-h">Reportes</h2>
+    <nav id="file-nav" class="files" aria-label="Reportes"></nav>
+    <button id="refresh-btn" class="refresh"><svg class="ic"><use href="#i-refresh"/></svg><span>Actualizar desde Drive</span></button>
+  </aside>
+  <main id="dash-content" tabindex="-1"></main>
+</div>
+
+<dialog id="ficha" aria-labelledby="fichaTitle"></dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+<div id="tip" class="tip" hidden></div>
+
+<script src="dispo_detalle.js"></script>
+<script src="dispo_centros.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
